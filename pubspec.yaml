@@ -1,9 +1,9 @@
 name: flutter_haptic_patterns
 description: Semantic haptic feedback for Flutter. Maps app events like success, error, warning, and celebration to calibrated multi-tap vibration patterns.
 version: 0.1.0
-homepage: https://github.com/shanehamilton/flutter_haptic_patterns
-repository: https://github.com/shanehamilton/flutter_haptic_patterns
-issue_tracker: https://github.com/shanehamilton/flutter_haptic_patterns/issues
+homepage: https://github.com/shanemhamilton/flutter_haptic_patterns
+repository: https://github.com/shanemhamilton/flutter_haptic_patterns
+issue_tracker: https://github.com/shanemhamilton/flutter_haptic_patterns/issues
 
 environment:
   sdk: ^3.0.0
