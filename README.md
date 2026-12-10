@@ -72,18 +72,22 @@ showDialog(
 
 ## Platform behavior
 
-- **iOS**: Uses `UIImpactFeedbackGenerator` via Flutter's platform channel. All patterns produce distinct tactile feedback.
-- **Android**: Uses `VibrationEffect` where available. Haptic fidelity varies by device hardware.
+- **iOS and Android**: Calls Flutter's `HapticFeedback` APIs. The operating system and device determine the resulting feedback; individual patterns may not feel distinct on every device.
 - **Web, macOS, Linux, Windows**: All methods are no-ops. No errors thrown.
 
-Use `HapticPatterns.supported` to check at runtime whether the current platform has haptic hardware.
+`HapticPatterns.supported` reports whether the current Flutter target is iOS or Android (and is false on web). It checks the platform only; it does not detect whether the device has haptic hardware or whether haptics are enabled.
 
 ## Installation
 
 ```yaml
 dependencies:
-  flutter_haptic_patterns: ^0.1.0
+  flutter_haptic_patterns:
+    git:
+      url: https://github.com/shanemhamilton/flutter_haptic_patterns.git
+      ref: 42ed7e2fce2b1006692b1532e371e5884bf055b1
 ```
+
+This installs the verified repository revision directly from Git. The package is not currently published on pub.dev.
 
 ## Zero dependencies
 
