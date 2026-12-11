@@ -4,7 +4,7 @@ Semantic haptic feedback for Flutter. Maps meaningful app events to multi-tap vi
 
 ## The problem
 
-Flutter gives you 4 haptic primitives (`lightImpact`, `mediumImpact`, `heavyImpact`, `selectionClick`). Your app has dozens of moments that deserve tactile feedback — a successful payment, a failed validation, a destructive action warning. Sprinkling `HapticFeedback.mediumImpact()` everywhere produces a flat, pager-like experience.
+Flutter provides haptic primitives such as `lightImpact`, `mediumImpact`, `heavyImpact`, and `selectionClick`. Your app has dozens of moments that deserve tactile feedback — a successful payment, a failed validation, a destructive action warning. Sprinkling `HapticFeedback.mediumImpact()` everywhere produces a flat, pager-like experience.
 
 ## The solution
 
@@ -30,43 +30,18 @@ A single `heavyImpact()` for both success and error trains users to ignore hapti
 ```dart
 import 'package:flutter_haptic_patterns/flutter_haptic_patterns.dart';
 
-// Instead of this:
-await HapticFeedback.mediumImpact();
-
-// Say what you mean:
-await HapticPatterns.success();
-await HapticPatterns.error();
-await HapticPatterns.warning();
+Future<void> onTaskCompleted() => HapticPatterns.success();
 ```
 
-### In context
+### In a Flutter widget
 
 ```dart
-ElevatedButton(
-  onPressed: () async {
-    try {
-      await submitPayment();
-      await HapticPatterns.success();
-    } catch (e) {
-      await HapticPatterns.error();
-      showErrorSnackbar(e);
-    }
-  },
-  child: Text('Pay'),
-)
-```
+import 'package:flutter/material.dart';
+import 'package:flutter_haptic_patterns/flutter_haptic_patterns.dart';
 
-```dart
-// Confirmation dialog for destructive action
-showDialog(
-  context: context,
-  builder: (_) {
-    HapticPatterns.warning();
-    return AlertDialog(
-      title: Text('Delete account?'),
-      // ...
-    );
-  },
+Widget hapticPreviewButton() => TextButton(
+  onPressed: HapticPatterns.confirm,
+  child: const Text('Try confirmation feedback'),
 );
 ```
 
@@ -89,9 +64,23 @@ dependencies:
 
 This installs the verified repository revision directly from Git. The package is not currently published on pub.dev.
 
+## Run the example
+
+From the repository root, generate the Android and iOS runners with Flutter, then launch the demo on a connected phone. Use an Android device with the Android SDK or an iPhone with Xcode on macOS and development signing configured.
+
+```sh
+flutter create --platforms=android,ios --project-name flutter_haptic_patterns_example --empty example
+cd example
+flutter run
+```
+
+The generator preserves the demo source and its local package dependency. Tap a pattern in the demo to try its feedback.
+
+If Xcode rejects the generated iOS deployment target, open `example/ios/Runner.xcworkspace` and update **iOS Deployment Target** under the Runner project's **Build Settings** to a version supported by your Xcode.
+
 ## Zero dependencies
 
-57 lines. One import (`flutter/services.dart`). Nothing to configure.
+The package uses Flutter's built-in haptic APIs and adds no runtime dependencies.
 
 ## License
 
